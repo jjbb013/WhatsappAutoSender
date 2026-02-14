@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WhatsApp Auto Sender",
-  "version": "1.0",
+  "version": "2.0",
   "description": "Automate WhatsApp Web messages and attachments targeting specific contacts.",
   "permissions": [
     "alarms",

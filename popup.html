@@ -3,109 +3,48 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>WhatsApp Auto Sender</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Auto</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* 简单的 Tab 样式 */
-    .tabs {
-      display: flex;
-      border-bottom: 1px solid #ccc;
-      margin-bottom: 10px;
-    }
-
-    .tab {
-      padding: 8px 16px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      border-bottom: none;
-    }
-
-    .tab.active {
-      background-color: #f1f1f1;
-      border-color: #ccc;
-      font-weight: bold;
-    }
-
-    .tab-content {
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    .task-item,
-    .history-item {
-      border: 1px solid #eee;
-      padding: 8px;
-      margin-bottom: 5px;
-      border-radius: 4px;
-    }
-
-    .task-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .delete-btn {
-      color: red;
-      cursor: pointer;
-      margin-left: 10px;
-    }
-
-    .status-success {
-      color: green;
-    }
-
-    .status-failed {
-      color: red;
-    }
-
-    .empty-list {
-      color: #888;
-      font-style: italic;
-    }
-  </style>
 </head>
 
 <body>
-  <h2>WhatsApp 自动发送</h2>
+  <h2>WhatsApp Auto</h2>
 
   <div class="tabs">
-    <div class="tab active" data-tab="create">新建任务</div>
-    <div class="tab" data-tab="tasks">任务列表</div>
-    <div class="tab" data-tab="history">发送记录</div>
+    <div class="tab active" data-tab="create">新建</div>
+    <div class="tab" data-tab="tasks">任务</div>
+    <div class="tab" data-tab="history">记录</div>
   </div>
 
   <div id="create" class="tab-content active">
     <div class="form-group">
-      <label for="contactName">联系人/群组名称 (精确匹配):</label>
-      <input type="text" id="contactName" placeholder="例如: 张三">
+      <label for="contactName">联系人 / 群组</label>
+      <input type="text" id="contactName" placeholder="输入名称">
     </div>
 
     <div class="form-group">
-      <label for="message">消息内容:</label>
-      <textarea id="message" placeholder="输入要在预定时间发送的消息..."></textarea>
+      <label for="message">消息内容</label>
+      <textarea id="message" placeholder="输入消息..."></textarea>
     </div>
 
     <div class="form-group">
-      <label for="attachment">附件 (可选 - 暂未实现完全自动化):</label>
+      <label for="attachment">附件 (可选)</label>
       <input type="file" id="attachment">
     </div>
 
     <div class="form-group">
-      <label for="scheduledTime">发送时间 (第一次执行时间):</label>
+      <label for="scheduledTime">执行时间</label>
       <input type="datetime-local" id="scheduledTime">
     </div>
 
     <div class="form-group">
-      <label>
-        <input type="checkbox" id="recurring"> 每天重复发送 (定点)
+      <label class="checkbox-container">
+        <input type="checkbox" id="recurring"> 每天重复发送
       </label>
     </div>
 
-    <button id="scheduleBtn">设置定时任务</button>
+    <button id="scheduleBtn">添加定时任务</button>
     <div id="status"></div>
   </div>
 
@@ -115,7 +54,7 @@
 
   <div id="history" class="tab-content">
     <div id="historyList"></div>
-    <button id="clearHistoryBtn" style="margin-top: 10px; background-color: #ffcccc;">清空历史</button>
+    <button id="clearHistoryBtn">清空历史记录</button>
   </div>
 
   <script src="popup.js"></script>
